@@ -1,5 +1,5 @@
 # webpack
-* foo
+[foo](./webpack/index)
 
 # ES6
 * bar
