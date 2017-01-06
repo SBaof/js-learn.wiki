@@ -13,8 +13,17 @@
 
 ### 为项目添加其他`Js`依赖库
 
-* 创建*package,json*文件：`cd /path/to/project && npm init`
-* 添加*jquery*: `npm install jquery --save-dev`
+* 创建**package.json**文件:
+
+    ```
+    cd /path/to/project && npm init
+    ```
+
+* 添加**jquery**:
+
+    ```
+    npm install jquery --save-dev
+    ```
 
 ### [webpack相关](./webpack)
 
