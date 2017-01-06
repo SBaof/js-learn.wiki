@@ -44,11 +44,13 @@
 
     ```
     # 安装css-loader style-loader
+
     npm install css-loader style-loader --save-dev
     ```
 
     ```
     # 相关配置
+
     module: {
         loaders: [
             {
@@ -64,11 +66,13 @@
 
     ```
     # 安装相关loader
+
     npm install babel-core babel-loader babel-plugin-transform-runtime babel-preset-es2015 babel-preset-stage-0 babel-runtime  --save-dev
     ```
 
     ```
     # 相关配置
+
     module: {
         loaders: [
             {
