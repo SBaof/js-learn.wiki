@@ -1,6 +1,6 @@
 # webpack相关
 
-[foo](#)
+[foo](./webpack/index)
 
 # ES6相关
 
