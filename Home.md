@@ -1,5 +1,5 @@
-### [webpack相关](./webpack_index)
+### [webpack相关](./webpack)
 
-### [ES6相关](./es6_index)
+### [ES6相关](./es6)
 
-### [Scss相关](./scss_index)
+### [Scss相关](./scss)
