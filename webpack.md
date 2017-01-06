@@ -33,7 +33,7 @@
 
 ## 使用loader (anything to Js)
 
-* 用途
+* 用途 [参考](https://webpack.toobug.net/zh-cn/chapter4/using-loaders.html)
     * 其他语言编译到Js
     * 对代码细节微调
     * 校验 & 压缩
@@ -91,7 +91,5 @@
   		plugins: ['transform-runtime']
   	}
     ```
-
-[参考](https://webpack.toobug.net/zh-cn/chapter4/using-loaders.html)
 
 ## Bar
