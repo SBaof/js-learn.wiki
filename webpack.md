@@ -92,4 +92,101 @@
   	}
     ```
 
-## Bar
+## 更多命令
+
+* `webpack --display-modules`
+
+    > 显示项目中使用的`module`
+
+    ```
+    ╭─bjhl@WHYF-1964.local ~/iZone/fe/webpack ~^o^~👣
+    ╰─➤  webpack --display-modules
+    Hash: b05fa6e69153193ee491
+    Version: webpack 1.14.0
+    Time: 2860ms
+        Asset    Size  Chunks             Chunk Names
+    bundle.js  300 kB       0  [emitted]  main
+    bundle.js.map  380 kB       0  [emitted]  main
+       [0] ./js/entry.js 95 bytes {0} [built]
+       [1] ./js/module-one.js 893 bytes {0} [built]
+       [2] ./~/babel-runtime/helpers/classCallCheck.js 208 bytes {0} [built]
+       [3] ./~/babel-runtime/helpers/createClass.js 904 bytes {0} [built]
+       [4] ./~/babel-runtime/core-js/object/define-property.js 103 bytes {0} [built]
+       [5] ./~/core-js/library/fn/object/define-property.js 213 bytes {0} [built]
+       [6] ./~/core-js/library/modules/es6.object.define-property.js 214 bytes {0} [built]
+       [7] ./~/core-js/library/modules/_export.js 2.31 kB {0} [built]
+       [8] ./~/core-js/library/modules/_global.js 322 bytes {0} [built]
+       [9] ./~/core-js/library/modules/_core.js 117 bytes {0} [built]
+      [10] ./~/core-js/library/modules/_ctx.js 505 bytes {0} [built]
+      [11] ./~/core-js/library/modules/_a-function.js 120 bytes {0} [built]
+      [12] ./~/core-js/library/modules/_hide.js 288 bytes {0} [built]
+      [13] ./~/core-js/library/modules/_object-dp.js 608 bytes {0} [built]
+      [14] ./~/core-js/library/modules/_an-object.js 149 bytes {0} [built]
+      [15] ./~/core-js/library/modules/_is-object.js 107 bytes {0} [built]
+      [16] ./~/core-js/library/modules/_ie8-dom-define.js 192 bytes {0} [built]
+      [17] ./~/core-js/library/modules/_descriptors.js 177 bytes {0} [built]
+      [18] ./~/core-js/library/modules/_fails.js 99 bytes {0} [built]
+    ```
+
+* `webpack --display-module --display-reasons`
+
+    > 显示项目中使用的`module`，并且显示调用路径
+
+    ```
+    ╭─bjhl@WHYF-1964.local ~/iZone/fe/webpack ~^o^~👣
+    ╰─➤  webpack --display-modules --display-reasons
+    Hash: b05fa6e69153193ee491
+    Version: webpack 1.14.0
+    Time: 2219ms
+        Asset      Size        Chunks            Chunk Names
+      bundle.js    300 kB      0  [emitted]      main
+    bundle.js.map  380 kB      0  [emitted]      main
+    [0] ./js/entry.js 95 bytes {0} [built]
+    [1] ./js/module-one.js 893 bytes {0} [built]
+        cjs require ./module-one [0] ./js/entry.js 3:0-23
+    [2] ./~/babel-runtime/helpers/classCallCheck.js 208 bytes {0} [built]
+        cjs require babel-runtime/helpers/classCallCheck [1] ./js/module-one.js 3:23-70
+    [3] ./~/babel-runtime/helpers/createClass.js 904 bytes {0} [built]
+        cjs require babel-runtime/helpers/createClass [1] ./js/module-one.js 7:20-64
+    [4] ./~/babel-runtime/core-js/object/define-property.js 103 bytes {0} [built]
+        cjs require ../core-js/object/define-property [3] ./~/babel-runtime/helpers/createClass.js 5:22-66
+    [5] ./~/core-js/library/fn/object/define-property.js 213 bytes {0} [built]
+        cjs require core-js/library/fn/object/define-property [4] ./~/babel-runtime/core-js/object/define-property.js 1:30-82
+    [6] ./~/core-js/library/modules/es6.object.define-property.js 214 bytes {0} [built]
+        cjs require ../../modules/es6.object.define-property [5] ./~/core-js/library/fn/object/define-property.js 1:0-51
+    [7] ./~/core-js/library/modules/_export.js 2.31 kB {0} [built]
+        cjs require ./_export [6] ./~/core-js/library/modules/es6.object.define-property.js 1:14-34
+    [8] ./~/core-js/library/modules/_global.js 322 bytes {0} [built]
+        cjs require ./_global [7] ./~/core-js/library/modules/_export.js 1:16-36
+        cjs require ./_global [19] ./~/core-js/library/modules/_dom-create.js 2:15-35
+    [9] ./~/core-js/library/modules/_core.js 117 bytes {0} [built]
+        cjs require ../../modules/_core [5] ./~/core-js/library/fn/object/define-property.js 2:14-44
+        cjs require ./_core [7] ./~/core-js/library/modules/_export.js 2:16-34
+    [10] ./~/core-js/library/modules/_ctx.js 505 bytes {0} [built]
+        cjs require ./_ctx [7] ./~/core-js/library/modules/_export.js 3:16-33
+    ```
+
+* `webpack -p` || `webpack --optimize-minimize`
+
+    > 代码压缩优化
+
+* `webpack -w` || `webpack --watch`
+
+    > 监控文件的变化 && 自动执行`webpack`命令
+
+* `webpack-dev-server --inline --hot`
+
+    > webpack热加载：监控项目文件变化 & 自动执行`webpack`命令 & 自动刷新页面
+    > 默认启动服务器：`http://localhost:8080`
+
+    * 遇到的问题：
+        ```
+        ERROR in multi main
+        Module not found: Error: Cannot resolve module 'webpack/hot/dev-server' in /Users/bjhl/iZone/fe/webpack
+         @ multi main
+        ```
+    * 解决方案：
+        [初学webpack遇到的坑](http://www.yatessss.com/2016/01/29/%E5%88%9D%E5%AD%A6webpack%E9%81%87%E5%88%B0%E7%9A%84%E5%9D%91.html)
+        [Can't get webpack hot module replacement to work](http://stackoverflow.com/questions/29290301/cant-get-webpack-hot-module-replacement-to-work)
+
+## Foo
