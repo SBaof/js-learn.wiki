@@ -21,7 +21,7 @@
 
     ```
     module.exports = {
-	    devtool: "sourcemap",
+	    devtool: "sourcemap",      // 方便排错 & 定位
 	    entry: "./js/entry.js",    // 待打包文件
 	    output: {
 		    filename: "bundle.js"  // 输出文件
@@ -301,6 +301,7 @@
 
 ## Webpack相关参考
 
-* [Webpack傻瓜式指南](https://zhuanlan.zhihu.com/p/20367175?columnSlug=FrontendMagazine)
+* [Webpack傻瓜式指南（一）](https://zhuanlan.zhihu.com/p/20367175?columnSlug=FrontendMagazine)
+* [Webpack傻瓜指南（二）开发和部署技巧](https://zhuanlan.zhihu.com/p/20397902?refer=FrontendMagazine)
 * [Webpack 中文指南](http://zhaoda.net/webpack-handbook/index.html)
 * [webpack 官方文档中文版](https://www.gitbook.com/book/zy108830/webpack-doc/details)
