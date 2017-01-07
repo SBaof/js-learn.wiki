@@ -193,4 +193,111 @@
         [初学webpack遇到的坑](http://www.yatessss.com/2016/01/29/%E5%88%9D%E5%AD%A6webpack%E9%81%87%E5%88%B0%E7%9A%84%E5%9D%91.html)<br>
         [Can't get webpack hot module replacement to work](http://stackoverflow.com/questions/29290301/cant-get-webpack-hot-module-replacement-to-work)
 
-## Foo
+## 使用`Plugins`
+
+    > 提供更多`loader`不具备的功能
+
+    ```
+    # 相关配置
+
+    plugins: [
+    	new webpack.BannerPlugin('This file is created by Bao'),
+    	new webpack.optimize.DedupePlugin(),
+    	new webpack.optimize.UglifyJsPlugin({mangle: false, sourcemap: false})
+    ]
+    ```
+
+    [Plugins](http://webpack.github.io/docs/plugins.html)
+
+## 使用`NODE_DEV`配置，区分不同运行环境
+
+    ```
+    # 相关配置
+
+    # `webpack.config.js`文件开头添加
+    var debug = process.env.NODE_ENV !== 'production';
+
+    # 使用线上环境不需要使用`sourcemap`，则：
+    devtool: debug ? "sourcemap" : null
+    ```
+
+## 两个`webpack`项目分析工具
+
+    * [webpack analyse](http://webpack.github.io/analyse/#modules)
+    * [webpack visualizer](https://chrisbateman.github.io/webpack-visualizer/)
+
+## 使用`webpack`进行`VUE`组件开发
+
+    * 安装`VUE`相关`loaders` & `packages`
+
+    ```
+    npm install vue vue-loader vue-html-loader vue-style-loader --save-dev
+    ```
+
+    * 在文件`webpack.config.js`中添加相关配置
+
+    ```
+    module: {
+        loaders: [
+	        {
+	        	test: /\.vue$/,
+	        	loader: "vue"
+	        }
+        ]
+    },
+    ```
+
+    * 创建相关文件
+
+    > *js/components/foo.vue* `vue`模板文件
+
+    ```
+    <template>
+	    <div>
+		    <h3>{{ message }}</h3>
+	    </div>
+    </template>
+
+    <script>
+	    export default {
+		    data () {
+			    return {
+				    message: "If I rest,I rust!"
+			    }
+		    }
+	    }
+    </script>
+    ```
+
+    > 编辑*entry.js*
+
+    ```
+    import Vue from 'vue';
+    import Foo from './components/foo.vue';
+
+    new Vue({
+	    el: '#app',
+	    components: {
+		    Foo
+	    }
+    })
+    ```
+
+    > 编辑*index.html*
+
+    ```
+    <div id="app">
+  	    <Foo></Foo>
+  	</div>
+    ```
+
+    * 遇到的问题
+        * **`[Vue warn]: Failed to mount component: template or render function not defined.
+        (found in root instance)`**
+    * 解决方案：[Standalone vs. Runtime-only Build](https://vuejs.org/v2/guide/installation.html#Standalone-vs-Runtime-only-Build)
+
+## Webpack相关参考
+
+* [Webpack傻瓜式指南](https://zhuanlan.zhihu.com/p/20367175?columnSlug=FrontendMagazine)
+* [Webpack 中文指南](http://zhaoda.net/webpack-handbook/index.html)
+* [webpack 官方文档中文版](https://www.gitbook.com/book/zy108830/webpack-doc/details)
