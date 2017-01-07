@@ -126,6 +126,7 @@
       [16] ./~/core-js/library/modules/_ie8-dom-define.js 192 bytes {0} [built]
       [17] ./~/core-js/library/modules/_descriptors.js 177 bytes {0} [built]
       [18] ./~/core-js/library/modules/_fails.js 99 bytes {0} [built]
+      ...
     ```
 
 * `webpack --display-module --display-reasons`
@@ -164,6 +165,7 @@
         cjs require ./_core [7] ./~/core-js/library/modules/_export.js 2:16-34
     [10] ./~/core-js/library/modules/_ctx.js 505 bytes {0} [built]
         cjs require ./_ctx [7] ./~/core-js/library/modules/_export.js 3:16-33
+    ...
     ```
 
 * `webpack -p` || `webpack --optimize-minimize`
@@ -180,13 +182,15 @@
     > 默认启动服务器：`http://localhost:8080`
 
     * 遇到的问题：
+
         ```
         ERROR in multi main
         Module not found: Error: Cannot resolve module 'webpack/hot/dev-server' in /Users/bjhl/iZone/fe/webpack
          @ multi main
         ```
-    * 解决方案：
-        [初学webpack遇到的坑](http://www.yatessss.com/2016/01/29/%E5%88%9D%E5%AD%A6webpack%E9%81%87%E5%88%B0%E7%9A%84%E5%9D%91.html)
+
+    * 解决方案：<br>
+        [初学webpack遇到的坑](http://www.yatessss.com/2016/01/29/%E5%88%9D%E5%AD%A6webpack%E9%81%87%E5%88%B0%E7%9A%84%E5%9D%91.html)<br>
         [Can't get webpack hot module replacement to work](http://stackoverflow.com/questions/29290301/cant-get-webpack-hot-module-replacement-to-work)
 
 ## Foo
