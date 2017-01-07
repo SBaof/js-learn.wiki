@@ -223,8 +223,8 @@
 
 ## 两个`webpack`项目分析工具
 
-    * [webpack analyse](http://webpack.github.io/analyse/#modules)
-    * [webpack visualizer](https://chrisbateman.github.io/webpack-visualizer/)
+* [webpack analyse](http://webpack.github.io/analyse/#modules)
+* [webpack visualizer](https://chrisbateman.github.io/webpack-visualizer/)
 
 ## 使用`webpack`进行`VUE`组件开发
 
