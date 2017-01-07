@@ -228,13 +228,13 @@
 
 ## 使用`webpack`进行`VUE`组件开发
 
-    * 安装`VUE`相关`loaders` & `packages`
+* 安装`VUE`相关`loaders` & `packages`
 
     ```
     npm install vue vue-loader vue-html-loader vue-style-loader --save-dev
     ```
 
-    * 在文件`webpack.config.js`中添加相关配置
+* 在文件`webpack.config.js`中添加相关配置
 
     ```
     module: {
@@ -247,9 +247,9 @@
     },
     ```
 
-    * 创建相关文件
+* 创建相关文件
 
-    > *js/components/foo.vue* `vue`模板文件
+    > *js/components/foo.vue*: `vue`模板文件
 
     ```
     <template>
@@ -291,10 +291,10 @@
   	</div>
     ```
 
-    * 遇到的问题
+* 遇到的问题
         * **`[Vue warn]: Failed to mount component: template or render function not defined.
         (found in root instance)`**
-    * 解决方案：[Standalone vs. Runtime-only Build](https://vuejs.org/v2/guide/installation.html#Standalone-vs-Runtime-only-Build)
+* 解决方案：[Standalone vs. Runtime-only Build](https://vuejs.org/v2/guide/installation.html#Standalone-vs-Runtime-only-Build)
 
 ## Webpack相关参考
 
